@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: italy-card-game
+    env: node
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm run start
+    envVars:
+      - key: PORT
+        value: 10000
+      - key: NODE_ENV
+        value: production

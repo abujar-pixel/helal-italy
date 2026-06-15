@@ -1,0 +1,229 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  
+  --color-gold-400: #fbbf24;
+  --color-gold-500: #f59e0b;
+}
+
+body {
+  background-color: #0a1f1d !important;
+  color: #ffffff !important;
+}
+
+/* Landscape-enforced overlay for narrow portrait viewports on mobile devices */
+@media (orientation: portrait) and (max-width: 1024px) {
+  .portrait-warning {
+    display: flex !important;
+  }
+  .app-content {
+    display: none !important;
+  }
+}
+
+/* Hide scrollbars for crisp card-hand area */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+/* 3D card tilt effect styling */
+.card-hover-effect {
+  transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.2s ease;
+}
+
+.card-hover-effect:hover {
+  transform: translateY(-20px) scale(1.05);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.6), 0 10px 10px -5px rgba(0, 0, 0, 0.3);
+}
+
+.card-hover-effect:active {
+  transform: translateY(-12px) scale(0.98);
+}
+
+/* Dotted card-game background pattern */
+.dot-matrix-bg {
+  background-image: radial-gradient(#ffffff 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Responsive styling specifically designed to prevent scrolling of modals in landscape mobile contexts (max-height: 520px) */
+@media (max-height: 520px) {
+  /* General modal container override - expand to fill the screen */
+  .modal-compact-container {
+    max-width: 95vw !important;
+    width: 95vw !important;
+    max-height: 95vh !important;
+    padding: 12px 18px !important;
+    border-radius: 12px !important;
+  }
+
+  /* Two-column view layout */
+  .modal-compact-layout {
+    display: grid !important;
+    grid-template-columns: 1.1fr 1fr !important;
+    gap: 16px !important;
+    align-items: center !important;
+    text-align: left !important;
+  }
+
+  /* Clean aligning for child text elements in compact columns */
+  .modal-compact-layout > div {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+  }
+
+  /* Header adjustments */
+  .modal-compact-header {
+    margin-bottom: 6px !important;
+    text-align: left !important;
+  }
+  .modal-compact-header h2 {
+    font-size: 18px !important;
+    text-align: left !important;
+  }
+  .modal-compact-header p {
+    font-size: 11px !important;
+    margin-top: 1px !important;
+    text-align: left !important;
+    max-width: none !important;
+  }
+  .modal-compact-header .inline-flex {
+    padding: 2px 8px !important;
+    font-size: 9px !important;
+    margin-bottom: 4px !important;
+  }
+
+  /* Hand compact cards section */
+  .modal-compact-hand {
+    margin-bottom: 0px !important;
+    padding: 6px 8px !important;
+    border-radius: 8px !important;
+  }
+  .modal-compact-hand span {
+    font-size: 10px !important;
+    margin-bottom: 4px !important;
+  }
+  .modal-compact-card {
+    width: 44px !important;
+    height: 64px !important;
+    padding: 3px 4px !important;
+    border-radius: 6px !important;
+  }
+  .modal-compact-card span {
+    font-size: 10px !important;
+  }
+  .modal-compact-card .suit-symbol {
+    font-size: 16px !important;
+  }
+
+  /* Bids current status table section */
+  .modal-compact-status {
+    margin-bottom: 0px !important;
+    padding: 6px 8px !important;
+    border-radius: 8px !important;
+  }
+  .modal-compact-status h3 {
+    font-size: 10px !important;
+  }
+  .modal-compact-status .grid {
+    gap: 6px !important;
+    margin-top: 4px !important;
+  }
+  .modal-compact-status-row {
+    padding: 3px 6px !important;
+    font-size: 11px !important;
+  }
+  .modal-compact-status-row span {
+    font-size: 11px !important;
+  }
+
+  /* Compact controls and actions wrappers */
+  .modal-compact-actions {
+    margin-top: 8px !important;
+    gap: 6px !important;
+  }
+  .modal-compact-actions button {
+    height: 38px !important;
+    font-size: 11px !important;
+    border-radius: 8px !important;
+  }
+  .modal-compact-actions .grid {
+    gap: 6px !important;
+  }
+
+  /* Trump suits declaration button grid adjustments */
+  .modal-compact-suits-grid {
+    gap: 8px !important;
+  }
+  .modal-compact-suit-button {
+    padding: 6px !important;
+    height: 52px !important;
+    border-radius: 8px !important;
+  }
+  .modal-compact-suit-button .suit-symbol {
+    font-size: 24px !important;
+  }
+  .modal-compact-suit-button .suit-name {
+    font-size: 9px !important;
+    margin-top: 2px !important;
+  }
+
+  /* Victory banner or game status label */
+  .modal-compact-splash {
+    margin-bottom: 0px !important;
+    padding: 6px 8px !important;
+    border-radius: 8px !important;
+  }
+  .modal-compact-splash div {
+    font-size: 11px !important;
+  }
+  .modal-compact-splash p {
+    font-size: 10px !important;
+  }
+
+  /* Scores display comparisons */
+  .modal-compact-scores {
+    margin-bottom: 0px !important;
+    padding: 6px 8px !important;
+    border-radius: 8px !important;
+    margin-top: 6px !important;
+    margin-bottom: 6px !important;
+  }
+  .modal-compact-scores .flex {
+    padding: 0 !important;
+  }
+  .modal-compact-scores span {
+    font-size: 10px !important;
+  }
+  .modal-compact-scores .text-base,
+  .modal-compact-scores .text-2xl {
+    font-size: 14px !important;
+  }
+
+  /* Game Over crown wrapper */
+  .modal-compact-crown-wrapper {
+    width: 44px !important;
+    height: 44px !important;
+    margin-bottom: 6px !important;
+  }
+  .modal-compact-crown-wrapper svg {
+    width: 20px !important;
+    height: 20px !important;
+  }
+
+  /* Double columns layouts standard spacings */
+  .modal-compact-layout .space-y-4 > * + *,
+  .modal-compact-layout .space-y-6 > * + * {
+    margin-top: 6px !important;
+  }
+}
+

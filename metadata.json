@@ -1,0 +1,6 @@
+{
+  "name": "HELAL ITALY",
+  "description": "An interactive real-time multi-player Italy Card Game supporting online partnerships, bidding, and custom points limits, installable as a mobile PWA.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
